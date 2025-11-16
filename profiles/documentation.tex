@@ -1,0 +1,111 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+% Title Section
+\title{CUDA Kernels Performance and Implementation Documentation}
+\author{Your Name}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\tableofcontents
+\newpage
+
+% Section 1: Introduction
+\section{Introduction}
+This document provides a comprehensive analysis of CUDA kernel implementations for basic linear algebra operations, including SCAL, AXPY, and ASUM. It evaluates their performance and presents a detailed explanation of their implementations and testing. The document includes visual performance comparisons based on input size and thread configurations.
+
+% Section 2: Kernel Explanations
+\section{Kernel Explanations}
+
+\subsection{SCAL Kernel}
+The SCAL kernel scales a vector by a constant factor. The implementation takes three inputs: the size of the vector, the scaling factor, and the vector itself. Each thread handles a portion of the vector to maximize parallelization.
+
+\subsection{AXPY Kernel}
+The AXPY kernel computes a vector addition with scaling: $Y \leftarrow \alpha X + Y$. This operation is widely used in linear algebra and machine learning. Threads process the elements of the vectors concurrently to achieve high throughput.
+
+\subsection{ASUM Kernel}
+The ASUM kernel computes the sum of the absolute values of a vector. This kernel is used in norm calculations and optimization algorithms. The implementation efficiently reduces the vector using parallel thread reduction.
+
+% Section 3: Implementation Details
+\section{Implementation Details}
+
+\subsection{File Handling}
+Input and output operations are managed by the \texttt{fileHandling.cpp} and \texttt{fileHandling.h} files. These files handle reading and writing vector data to files, ensuring compatibility with the kernels.
+
+\subsection{Kernel Launch Configurations}
+Each kernel was launched with varying grid and block sizes to identify the optimal thread configuration. The results are analyzed in the performance section.
+
+% Section 4: Testing Procedures
+\section{Testing Procedures}
+The testing procedures are implemented in the \texttt{testSeq.cpp} and other test files. Each kernel is tested across input sizes ranging from $2^5$ to $2^{14}$. The correctness of results is validated against sequential implementations.
+
+% Section 5: Performance Comparisons
+\section{Performance Comparisons}
+
+\subsection{Input Size vs Duration}
+Figures \ref{fig:scal_input_size} through \ref{fig:asum_input_size} show the duration of each kernel across input sizes. The plots highlight the scalability of the implementations.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{output (10).png}
+    \caption{SCAL: Input Size vs Duration}
+    \label{fig:scal_input_size}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{output (8).png}
+    \caption{AXPY: Input Size vs Duration}
+    \label{fig:axpy_input_size}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{output (9).png}
+    \caption{ASUM: Input Size vs Duration}
+    \label{fig:asum_input_size}
+\end{figure}
+
+\subsection{Threads vs Mean Duration}
+Figures \ref{fig:scal_threads} through \ref{fig:asum_threads} illustrate the mean duration for each kernel as a function of the thread configuration. These graphs demonstrate the performance impact of thread granularity.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{scal_mean_duration_vs_threads.png}
+    \caption{SCAL: Mean Duration vs Threads}
+    \label{fig:scal_threads}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{axpy_mean_duration_vs_threads.png}
+    \caption{AXPY: Mean Duration vs Threads}
+    \label{fig:axpy_threads}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{asum_mean_duration_vs_threads.png}
+    \caption{ASUM: Mean Duration vs Threads}
+    \label{fig:asum_threads}
+\end{figure}
+
+% Section 6: Conclusion
+\section{Conclusion}
+This documentation provides an in-depth analysis of CUDA kernel implementations for SCAL, AXPY, and ASUM operations. Performance evaluations highlight the scalability and efficiency of the kernels, with insights into optimal thread configurations. Future work could explore further optimizations using shared memory and warp-level primitives.
+
+% References
+\section*{References}
+\begin{itemize}
+    \item NVIDIA CUDA Programming Guide
+    \item Linear Algebra Textbooks
+\end{itemize}
+
+\end{document}

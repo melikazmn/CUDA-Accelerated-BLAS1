@@ -1,0 +1,11 @@
+﻿ID,Estimated Speedup,Function Name,Demangled Name,"Duration""""(40608)","Runtime Improvement""""(23706.6)",Compute Throughput,Memory Throughput,# Registers,Grid Size,Block Size
+0,96.67,cuda_scal,..cuda_scal<float..,3.36,3.25,0.01,0.74,16,"    1,    1,    1","  128,    1,    1"
+1,96.67,cuda_scal,..cuda_scal<float..,3.30,3.19,0.02,0.85,16,"    1,    1,    1","  128,    1,    1"
+2,96.67,cuda_scal,..cuda_scal<float..,3.36,3.25,0.03,0.77,16,"    1,    1,    1","  128,    1,    1"
+3,93.33,cuda_scal,..cuda_scal<float..,7.01,6.54,0.06,0.42,16,"    2,    1,    1","  128,    1,    1"
+4,86.67,cuda_scal,..cuda_scal<float..,3.39,2.94,0.11,0.96,16,"    4,    1,    1","  128,    1,    1"
+5,73.33,cuda_scal,..cuda_scal<float..,3.42,2.51,0.22,1.15,16,"    8,    1,    1","  128,    1,    1"
+6,46.67,cuda_scal,..cuda_scal<float..,3.42,1.60,0.42,1.55,16,"   16,    1,    1","  128,    1,    1"
+7,5.99,cuda_scal,..cuda_scal<float..,3.52,0.21,0.82,2.29,16,"   32,    1,    1","  128,    1,    1"
+8,6.26,cuda_scal,..cuda_scal<float..,3.58,0.22,1.61,3.74,16,"   64,    1,    1","  128,    1,    1"
+9,0.00,cuda_scal,..cuda_scal<float..,6.24,0.00,3.16,3.75,16,"  128,    1,    1","  128,    1,    1"

@@ -1,0 +1,11 @@
+﻿ID,Estimated Speedup,Function Name,Demangled Name,"Duration""""(50432)","Runtime Improvement""""(39294.3)",Compute Throughput,Memory Throughput,# Registers,Grid Size,Block Size
+0,96.67,cuda_asum,..cuda_asum<float..,4.86,4.70,0.75,0.75,16,"    1,    1,    1","  512,    1,    1"
+1,96.67,cuda_asum,..cuda_asum<float..,4.86,4.70,0.75,0.75,16,"    1,    1,    1","  512,    1,    1"
+2,96.67,cuda_asum,..cuda_asum<float..,4.90,4.73,0.48,0.54,16,"    1,    1,    1","  512,    1,    1"
+3,96.67,cuda_asum,..cuda_asum<float..,4.90,4.73,0.74,0.74,16,"    1,    1,    1","  512,    1,    1"
+4,96.67,cuda_asum,..cuda_asum<float..,4.93,4.76,0.73,0.73,16,"    1,    1,    1","  512,    1,    1"
+5,93.33,cuda_asum,..cuda_asum<float..,4.90,4.57,1.46,1.46,16,"    2,    1,    1","  512,    1,    1"
+6,86.67,cuda_asum,..cuda_asum<float..,4.99,4.33,2.92,2.92,16,"    4,    1,    1","  512,    1,    1"
+7,73.33,cuda_asum,..cuda_asum<float..,4.96,3.64,5.93,5.93,16,"    8,    1,    1","  512,    1,    1"
+8,46.67,cuda_asum,..cuda_asum<float..,5.06,2.36,8.95,8.95,16,"   16,    1,    1","  512,    1,    1"
+9,12.64,cuda_asum,..cuda_asum<float..,6.08,0.77,19.19,19.19,16,"   32,    1,    1","  512,    1,    1"
